@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Visual Shaders | Mushroom Valley</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Inconsolata:wght@500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #C2182B;
+            --primary-hover: #A01424;
+            --bg-page: #F9F7F2;
+            --bg-card: #FFFFFF;
+            --bg-dark: #392F2F;
+            --text-main: #2D2424;
+            --text-muted: #6B5E5E;
+            --border-color: #E8E2D9;
+            --accent-badge: #F3EDE6;
+            --radius: 16px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        body { background-color: var(--bg-page); color: var(--text-main); line-height: 1.6; }
+
+        header {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            padding: 1rem 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0; z-index: 1000;
+        }
+        .logo { display: flex; align-items: center; gap: 12px; font-weight: 700; color: var(--primary); text-decoration: none; }
+        .logo img { width: 32px; height: 32px; }
+        .back-link { text-decoration: none; color: var(--text-muted); font-weight: 600; font-size: 0.9rem; transition: 0.2s; }
+        .back-link:hover { color: var(--primary); }
+
+        .sub-hero {
+            padding: 80px 8% 60px;
+            background: radial-gradient(circle at bottom left, #FFF2F2, var(--bg-page));
+            text-align: center;
+        }
+        .sub-hero h1 { font-size: 3.5rem; color: var(--primary); letter-spacing: -0.03em; margin-bottom: 15px; }
+        .sub-hero p { color: var(--text-muted); font-size: 1.2rem; max-width: 700px; margin: 0 auto; }
+
+        .shader-container { padding: 20px 8% 100px; }
+        
+        .shader-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 30px;
+        }
+
+        .shader-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            padding: 35px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+        }
+
+        .shader-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 40px rgba(194, 24, 43, 0.1);
+        }
+
+        .shader-info h2 { font-size: 1.6rem; margin-bottom: 12px; color: var(--bg-dark); letter-spacing: -0.01em; }
+        .shader-info p { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 25px; line-height: 1.7; }
+
+        .vibe-tag {
+            display: inline-block;
+            background: var(--accent-badge);
+            color: var(--primary);
+            font-size: 0.7rem;
+            font-weight: 800;
+            padding: 5px 12px;
+            border-radius: 50px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+        }
+
+        .btn-shader {
+            background: var(--primary);
+            color: white;
+            text-decoration: none;
+            text-align: center;
+            padding: 14px;
+            border-radius: 10px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            transition: 0.3s;
+        }
+
+        .btn-shader:hover {
+            background: var(--primary-hover);
+            gap: 18px; /* Fun animation effect */
+        }
+
+        footer { background: var(--bg-dark); color: white; padding: 60px 8%; text-align: center; }
+        footer p { opacity: 0.7; font-size: 0.9rem; }
+
+        @media (max-width: 600px) {
+            .sub-hero h1 { font-size: 2.5rem; }
+            .shader-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <a href="index.html" class="logo">
+        <img src="mushrooms.png" alt="Mushroom Valley">
+        Mushroom Valley
+    </a>
+    <nav>
+        <a href="index.html" class="back-link">← Return Home</a>
+    </nav>
+</header>
+
+<section class="sub-hero">
+    <span style="color: var(--primary); font-weight: 700; text-transform: uppercase; letter-spacing: 2px; font-size: 0.8rem;">Atmospheric Experience</span>
+    <h1>Visual Shaders</h1>
+    <p>Transform your world with stunning lighting, realistic water, and cinematic shadows optimized for Mushroom Valley.</p>
+</section>
+
+<main class="shader-container">
+    <div class="shader-grid">
+        
+        <div class="shader-card">
+            <div class="shader-info">
+                <span class="vibe-tag">Classic & Custom</span>
+                <h2>BSL Shaders</h2>
+                <p>The industry standard for a reason. Offers warm, cozy lighting and highly customizable settings that look amazing in any biome.</p>
+            </div>
+            <a href="https://modrinth.com/shader/bsl-shaders" target="_blank" class="btn-shader">Download Shader</a>
+        </div>
+
+        <div class="shader-card">
+            <div class="shader-info">
+                <span class="vibe-tag">Atmospheric Fantasy</span>
+                <h2>Solas Shaders</h2>
+                <p>Features incredible volumetric lighting and aurora effects. Perfect for those who want a magical, ethereal feel in the valley.</p>
+            </div>
+            <a href="https://modrinth.com/shader/solas-shader" target="_blank" class="btn-shader">Download Shader</a>
+        </div>
+
+        <div class="shader-card">
+            <div class="shader-info">
+                <span class="vibe-tag">Hyper Realistic</span>
+                <h2>Photon Shaders</h2>
+                <p>A modern shader focusing on physical accuracy. The lighting feels natural, and the color balance is professional and clean.</p>
+            </div>
+            <a href="https://modrinth.com/shader/photon-shader" target="_blank" class="btn-shader">Download Shader</a>
+        </div>
+
+        <div class="shader-card">
+            <div class="shader-info">
+                <span class="vibe-tag">Vanilla Plus</span>
+                <h2>Super Duper Vanilla</h2>
+                <p>Inspired by the canceled official graphics pack. It enhances Minecraft's original style without changing the core look too much.</p>
+            </div>
+            <a href="https://modrinth.com/shader/super-duper-vanilla" target="_blank" class="btn-shader">Download Shader</a>
+        </div>
+
+        <div class="shader-card">
+            <div class="shader-info">
+                <span class="vibe-tag">The Best Night Sky</span>
+                <h2>AstraLex Shaders</h2>
+                <p>Known for its mind-blowing celestial bodies and planets in the night sky. Built on BSL but taken to a galactic level.</p>
+            </div>
+            <a href="https://modrinth.com/shader/astralex" target="_blank" class="btn-shader">Download Shader</a>
+        </div>
+
+        <div class="shader-card">
+            <div class="shader-info">
+                <span class="vibe-tag">Soft & Dreamy</span>
+                <h2>Pastel Shaders</h2>
+                <p>Specifically designed to give the world a soft, high-key, dreamy look. Excellent for builders and aesthetic screenshots.</p>
+            </div>
+            <a href="https://modrinth.com/shader/pastel-shaders" target="_blank" class="btn-shader">Download Shader</a>
+        </div>
+
+        <div class="shader-card">
+            <div class="shader-info">
+                <span class="vibe-tag">Perfect Performance</span>
+                <h2>Complementary: Reimagined</h2>
+                <p>Arguably the best all-around shader. It fixes every lighting bug in vanilla while running smoothly on almost any hardware.</p>
+            </div>
+            <a href="https://modrinth.com/shader/complementary-reimagined" target="_blank" class="btn-shader">Download Shader</a>
+        </div>
+
+        <div class="shader-card">
+            <div class="shader-info">
+                <span class="vibe-tag">Minimalist & Warm</span>
+                <h2>Mellow</h2>
+                <p>As the name suggests, it provides a very relaxed, low-contrast look that makes long play sessions much easier on the eyes.</p>
+            </div>
+            <a href="https://modrinth.com/shader/mellow" target="_blank" class="btn-shader">Download Shader</a>
+        </div>
+
+    </div>
+</main>
+
+<footer>
+    <p>© 2026 Mushroom Valley | Note: Most shaders require Iris and Sodium mods to be installed.</p>
+</footer>
+
+</body>
+</html>
